@@ -1,0 +1,116 @@
+---
+title: "308 Final Project"
+author: "Nicolai Mage"
+date: "2025-04-22"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE)
+```
+
+```{r}
+library(tidyverse)
+library(readxl)
+library(ggplot2)
+```
+
+#Question 1
+R is a program meant for reading, manipulating, and plotting/interpreting data in which we want to explore. R markdown more specifically allows us to document our code and thoughts and beliefs and output them as HTML documents, PDFs among other things. R markdown weaves word processing and code. R markdown is designed to be used in 3 ways, communicating, collaborating, and as just an environment to conduct data science
+
+#Question 2
+```{r}
+house <- read_csv("aacline_house.csv")
+slice(house, 1:6)
+```
+
+#Question 3
+```{r}
+str(house)
+```
+From the str we can see that the variable GarageCars is a numeric variable which corresponds to a quantitative variable, and that HouseStyle is a chr variable thus it is qualitative. 
+# Question 4
+```{r}
+house %>%
+  filter(
+    YearBuilt > median(YearBuilt, na.rm = TRUE),
+    SalePrice < mean(SalePrice, na.rm = TRUE),
+    HouseStyle == "2Story"
+    )
+  
+```
+
+# Question 5
+```{r}
+house_subset <- house %>%
+  rename( 
+    sale_price = SalePrice,
+    garage_cars = GarageCars,
+    year_built = YearBuilt
+  ) %>% 
+  mutate(garage_cars = factor(garage_cars)) %>%
+  select(sale_price, garage_cars, year_built)
+
+head(house_subset)    
+```
+
+# Question 6 
+```{r}
+exchange <- function(price_US) {
+  price_US * 1.45
+}
+exchange(house_subset$sale_price) [1:5]
+```
+
+# Question 7 
+```{r warning=FALSE}
+ggplot(house_subset, aes(x = year_built, y = sale_price, color = garage_cars)) +
+  geom_point(alpha = .6) +
+  geom_smooth(se = FALSE) + 
+    labs(
+      title = "Sale Price vs. Sales Price by Garage",
+      x = "Years",
+      y = "Sales Price",
+      color = "Garage"
+    ) + 
+  theme_minimal()
+      
+```
+Houses with smaller car garages have had less variability over the years and have stayed pretty constant while being cheaper than houses that have bigger garages. Three car garage houses and four car garage houses have had a very similar relationship over the years, although there is one noticeable trend. Once the price of these homes started to rise again, three car garage homes suddenly dropped in price to lower than homes with one or two car garages, while four car garages continued to rise. In recent years the price of three and four car garages has risen a great amount, suggesting more desire for larger garages.
+
+#Part 2
+
+```{r}
+PlayerStats <- read.csv("24-25nbastats.csv")
+head(PlayerStats)
+
+```
+This Dataset includes game stats of many different recorded stats from players across the NBA for the 2024-2025 season. The dataset includes both advanced and traditional statistics allowing for thorough player analysis. The data was collected from reliable source, ensuring quality and consistency for each record. I am going to use this data in order to identify the best shooting performances in the NBA this season. To do this I will look at only players that had over 8 attempts from three and shot over 50% from three. I will then select the top 10 in terms of points and visualize their performance from three on a scatter plot.
+
+```{r}
+colnames(PlayerStats)
+```
+
+```{r}
+t10_performance <- PlayerStats %>% 
+  select("Player","X3PA", "X3P", "X3P.", "PTS") %>%
+  filter(X3PA > 8, X3P. > .5) %>%
+  arrange(desc(`PTS`))
+
+top10 <- slice(t10_performance, 1:10)
+print(top10)
+```
+# Visualization 
+```{r}
+ggplot(top10, aes(x= X3P., y = X3P, color = Player)) +
+  geom_point(size = 5) +
+  labs(
+    title = "Top 10 Shooting Performances",
+    x = "3 Point Percentage",
+    y = "3 Pointers Made",
+    color = "Player" 
+  ) +
+  theme_minimal() 
+```
+This visualization shows player's three point shooting performance in games where they had over 8 three point attempts while shooting over 50% from three. Filtering the data to having more than 8 attempts allows us to exclude outliers where players may have shot a good percentage but a low amount of attempts. Filtering by over 50% shooting from three allows us to only see elite three point shooting performances, instead of performances dominated by volume. From our visualization we can see Cam Thomas had the most efficient 25+ game shooting 70% from three. We can also see that Anthony Edwards and CJ McCollum had the most threes made although shooting at a lower percentage than Thomas.
+

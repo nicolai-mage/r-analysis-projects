@@ -1,0 +1,66 @@
+---
+title: "Homework 2"
+author: "Nicolai Mage" 
+output: pdf_document
+date: "2025-03-05"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, eval=TRUE, message=FALSE)
+```
+
+## Question 1
+Error: object 'penguins' not found
+```{r}
+library(palmerpenguins)
+head(penguins)
+```
+#Penguins was not found because the package was not installed thus it could not be accessed until I did so
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+penguins_filtered <- penguins %>%
+  filter(bill_length_mm > 55)
+    print(penguins_filtered)
+```
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+penguins_filtered <- penguins %>%
+  filter(bill_length_mm > 55, species == "Chinstrap")
+    print(penguins_filtered)
+```
+```{r}
+    library(tidyverse)
+    library(palmerpenguins)
+  penguins_filtered <- penguins %>%
+    filter(species %in% c("Gentoo", "Adelie") | bill_depth_mm < 15)
+      print(penguins_filtered)
+```
+## Question 2
+```{r}
+      library(tidyverse)
+    titanic <- read_csv("titanic.csv")
+  head(titanic)
+```
+```{r}
+library(tidyverse)
+  titanic_age_desc <- titanic %>%
+    select(name,age) %>%
+  arrange(desc(age))
+  print(titanic)
+```
+
+
+```{r}
+library(tidyverse)
+  titanic %>%
+    filter(survived == 1, age > 50) %>%
+    select(survived, age, name) %>%
+   arrange(age)
+```
+## Question 3
+```{r, echo=TRUE, eval=FALSE}
+plot(mtcars)
+```

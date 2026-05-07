@@ -1,0 +1,71 @@
+---
+title: "Homework 3"
+author: "Nicolai Mage"
+date: "2025-04-02"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(readr)
+library(readxl)
+library(tidyr)
+library(ggplot2)
+```
+
+# Question 1
+
+## eval = FALSE means the code chunk will not be run when you knit the document preventing an output
+## echo = TRUE means the code will still be present when the document is knitted
+
+
+# Question 2
+```{r}
+Didelphimorphia_Sleep_Rank <- msleep %>%
+  filter(order == "Didelphimorphia" & sleep_total > 16) %>%
+  select(name, order, sleep_total) %>%
+  arrange(desc(sleep_total))
+  
+print(Didelphimorphia_Sleep_Rank)
+  
+```
+## Thick-tailed opposum and North American Opossum are the only 2 Didelphimorphia ranked animals with more than 16 hours of sleep. 
+
+# Question 3
+```{r}
+msleep_summary <- msleep %>%
+  summarise(
+    Mean = mean(sleep_total, na.rm = TRUE),
+    Median = median(sleep_total, na.rm = TRUE),
+    SD = sd(sleep_total, na.rm = TRUE),
+    IQR = IQR(sleep_total, na.rm = TRUE)
+  )
+print(msleep_summary)
+
+BodyWeightvsTotalSleep <- ggplot(msleep, aes(x = bodywt, y = sleep_total)) +
+  geom_point(color = "red") + 
+  labs(
+    title = "Body Weight vs. Total Sleep",
+    x = "Weight",
+    y =  "Sleep"
+  ) + 
+  theme_bw()
+print(BodyWeightvsTotalSleep)
+```
+
+# Question 4
+```{r}
+TotalSleepvsREMSleep <- ggplot(msleep, aes(x = sleep_rem, y = sleep_total)) + 
+  geom_point(aes(color = vore), size = 2.5) +
+  facet_wrap(~ vore ) + 
+  labs(
+    title = "Total Sleep Vs REM Sleep",
+    x = "REM",
+    y = "Total Sleep"
+  ) +
+theme(legend.position = "none")
+
+print(TotalSleepvsREMSleep)
+```
+

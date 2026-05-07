@@ -1,0 +1,18 @@
+---
+title: "ICA5"
+author: "Nicolai Mage"
+date: "2025-03-05"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(readxl)
+```
+
+## Question 2
+``` {r}
+WDIEXCEL -> read_excel("WDIEXCEL.xlsx")
+head(WDIEXCEL)
+view(WDIEXCEL)
+```

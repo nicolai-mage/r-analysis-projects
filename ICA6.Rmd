@@ -1,0 +1,18 @@
+---
+title: "ICA6"
+author: "Nicolai Mage"
+date: "2025-03-19"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(palmerpenguins)
+library(tidyverse)
+```
+```{r}
+
+```

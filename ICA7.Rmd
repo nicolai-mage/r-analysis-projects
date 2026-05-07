@@ -1,0 +1,74 @@
+---
+title: "ICA 7"
+author: "Nicolai Mage"
+date: "2025-03-26"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(readr)
+```
+
+## R Markdown
+
+## Question 1-2
+```{r}
+bank_data <-  read_delim("https://www4.stat.ncsu.edu/~online/datasets/bankData.txt",
+                         delim = ";")
+  bank_data_obj <- bank_data %>%
+    rename(subscription_status = y) %>%
+    filter(age < 75, marital != "unknown")
+```
+
+## Question 3
+```{r}
+ggplot(bank_data_obj, aes(x = duration, fill = loan)) +
+  geom_density(alpha = .5) +
+  xlim(0, 1500) + 
+  labs(title = "Density Plot of Duration by Loan Status",
+       x = "Duration (seconds)",
+       y = "Density",
+       fill = "Has Loan") +
+  theme_minimal()
+       
+```
+
+## Question 4
+```{r}
+ggplot(bank_data_obj, aes(x = marital, y= duration, fill = marital)) +
+  geom_boxplot() +
+  labs(title = "Boxplot of Duration by Marital Status q",
+       x = "Marital Status",
+       y = "Duration (seconds)",
+       fill = "Marital Status") +
+  theme_minimal()
+```
+
+## question 5
+```{r}
+ggplot(bank_data_obj, aes(x = marital, fill = marital)) +
+  geom_bar(position = "dodge") +
+  labs(title = "Count of Marital Status",
+       x = "Marital Status",
+       y = "Count",
+       fill = "Marital Status") +
+  theme_minimal()
+```
+
+## Question 6
+```{r}
+ggplot(bank_data_obj, aes(x = age, y= duration, color = subscription_status)) +
+  geom_jitter(aes(shape = subscription_status), width = 0.3, height = 0, size = 2) + 
+  geom_smooth(method= "lm", se = FALSE) + 
+  facet_wrap(~ marital) +
+  scale_shape_manual(values = c(3, 3)) +
+  labs(title = "Scatterplot Age vs Duration With Regression Lines",
+    x = "Age",
+    y = "Duration (seconds)", 
+    color = "Subscription Status",
+    shape = "Subscription Status") +
+  theme_minimal()
+```
+
